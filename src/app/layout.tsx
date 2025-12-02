@@ -1,0 +1,69 @@
+import type { Metadata } from 'next';
+import { Playfair_Display, Poppins, Montserrat } from 'next/font/google';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
+import Script from 'next/script';
+import { cn } from '@/lib/utils';
+
+export const metadata: Metadata = {
+  title: 'Escola de Donuts',
+  description: 'Aprenda a fazer Donuts deliciosos e vendáveis na sua própria cozinha!',
+};
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-poppins',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-playfair-display',
+  display: 'swap',
+});
+
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-montserrat',
+  display: 'swap',
+});
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1378516883741308');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+        <noscript>
+          <img height="1" width="1" style={{display: 'none'}}
+          src="https://www.facebook.com/tr?id=1378516883741308&ev=PageView&noscript=1"
+          />
+        </noscript>
+      </head>
+      <body className={cn("font-body antialiased", poppins.variable, playfairDisplay.variable, montserrat.variable)}>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+}
